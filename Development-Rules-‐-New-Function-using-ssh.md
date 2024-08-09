@@ -20,7 +20,7 @@ When having multiple values you can build a list like this:
                      ]
 ```
 
-        The tags are by rule needed and they come from the configuration file, when we call your function we will pass a dictionary with this data.
+The tags are by rule needed and they come from the configuration file, when we call your function we will pass a dictionary with this data.
 
 To simplify the process we have a class SendInflux that works like this:
 
@@ -34,7 +34,7 @@ To simplify the process we have a class SendInflux that works like this:
                     )
 ```
 
-        Also, the needed parameters are coming from the dictionary, so you just have to focus on building your influxdb_record.
+Also, the needed parameters are coming from the dictionary, so you just have to focus on building your influxdb_record.
    
 When you create a new metric you can add it to an existing resource_types or you can create a new one, this is done in file functions_core/yaml_validate.py.
 
