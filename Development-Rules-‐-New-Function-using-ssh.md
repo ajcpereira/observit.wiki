@@ -7,7 +7,9 @@ By rule we will use the time of the collection, for that we have a variable that
 ```
         int_timestamp = int(time.time())
 ```
+
 When having multiple values you can build a list like this:
+
 ```
         influxdb_record = [
                          {"measurement": "temp",
@@ -17,6 +19,7 @@ When having multiple values you can build a list like this:
                           }
                      ]
 ```
+
         The tags are by rule needed and they come from the configuration file, when we call your function we will pass a dictionary with this data.
 
 To simplify the process we have a class SendInflux that works like this:
@@ -30,9 +33,9 @@ To simplify the process we have a class SendInflux that works like this:
                       influxdb_record
                     )
 ```
+
         Also, the needed parameters are coming from the dictionary, so you just have to focus on building your influxdb_record.
    
-
 When you create a new metric you can add it to an existing resource_types or you can create a new one, this is done in file functions_core/yaml_validate.py.
 
 Let's assume you will create a new resource_types with the name 'my_resource', the metric name will be 'my_cpu_usage' and the function you will create is named 'f_my_cpu_usage'
