@@ -4,11 +4,11 @@ We are using a timeline database, that means that we use a 'measurement': 'value
 Since this is a timeline database everything you do is time related, so, two choices, you specify the time when insert data to the database or you let the database insert the time based in it's time at the moment of the insert.
 
 By rule we will use the time of the collection, for that we have a variable that you should include at the moment you grab the data from the system:
-'''
+```
         int_timestamp = int(time.time())
-'''
+```
 When having multiple values you can build a list like this:
-'''
+```
         influxdb_record = [
                          {"measurement": "temp",
                           "tags": {"system": args['name'], "resource_type": args['resources_types'], "host": host_name},
@@ -16,12 +16,12 @@ When having multiple values you can build a list like this:
                           "time": int_timestamp
                           }
                      ]
-'''
+```
         The tags are by rule needed and they come from the configuration file, when we call your function we will pass a dictionary with this data.
 
 To simplify the process we have a class SendInflux that works like this:
 
-'''
+```
         send_influxdb(str(args['repository']),
                       str(args['repository_port']),
                       args['repository_api_key'],
@@ -29,7 +29,7 @@ To simplify the process we have a class SendInflux that works like this:
                       args['repo_bucket'],
                       influxdb_record
                     )
-'''
+```
         Also, the needed parameters are coming from the dictionary, so you just have to focus on building your influxdb_record.
    
 
